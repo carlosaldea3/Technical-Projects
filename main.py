@@ -64,3 +64,26 @@ users = {
     },
 }
 
+# ------------- VIDEO QUALITY SCORE -------------
+
+def video_quality(video):
+    """
+    Engagement quality:
+    (likes + comments) / views
+    10 likes on 100 views > 10 likes on 100000 views
+    """
+    views = max(video["views"], 1)
+    return (video["likes"] + video["comments"]) / views
+
+# ------------- TOPIC MATCH SCORE -------------
+
+def topic_match(video, prefs):
+    """
+    How well this video's topics match the user's liked areas.
+    We average the preference of all topics in the video.
+    """
+    if not prefs or not video["topics"]:
+        return 0.0
+
+    scores = [prefs.get(t, 0.0) for t in video["topics"]]
+    return sum(scores) / len(video["topics"])
