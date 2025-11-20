@@ -64,7 +64,6 @@ users = {
     },
 }
 
-<<<<<<< HEAD
 # ------------- BUILD TOPIC PREFERENCES -------------
 
 def build_topic_prefs(user_name):
@@ -88,7 +87,6 @@ def build_topic_prefs(user_name):
     max_count = max(counts.values())
     prefs = {topic: count / max_count for topic, count in counts.items()}
     return prefs
-=======
 # ------------- FINAL RECOMMENDATION SCORE -------------
 
 def recommendation_score(video, prefs):
@@ -121,5 +119,4 @@ def recommend_for_user(user_name, limit=5):
 
     scored.sort(reverse=True)   # highest score first
     return scored[:limit]
->>>>>>> feature/airam
 
