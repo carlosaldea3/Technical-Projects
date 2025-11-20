@@ -64,7 +64,6 @@ users = {
     },
 }
 
-<<<<<<< HEAD
 # ------------- BUILD TOPIC PREFERENCES -------------
 
 def build_topic_prefs(user_name):
@@ -121,7 +120,6 @@ def recommend_for_user(user_name, limit=5):
     scored.sort(reverse=True)   # highest score first
     return scored[:limit]
 
-=======
 # ------------- DISPLAY FEED -------------
 
 def show_feed(user_name, recs):
@@ -145,4 +143,3 @@ if __name__ == "__main__":
         show_feed(name, recs)
     else:
         print("No recommendations.")
->>>>>>> feature/oliver
