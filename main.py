@@ -64,6 +64,7 @@ users = {
     },
 }
 
+<<<<<<< HEAD
 # ------------- BUILD TOPIC PREFERENCES -------------
 
 def build_topic_prefs(user_name):
@@ -120,3 +121,28 @@ def recommend_for_user(user_name, limit=5):
     scored.sort(reverse=True)   # highest score first
     return scored[:limit]
 
+=======
+# ------------- DISPLAY FEED -------------
+
+def show_feed(user_name, recs):
+    print("\nRecommendations for", user_name.capitalize())
+    print("-" * 40)
+    for rank, (score, vid_id) in enumerate(recs, start=1):
+        v = videos[vid_id]
+        print(f"#{rank}  {v['title']}")
+        print("Topics:", ", ".join(v["topics"]))
+        print("Views :", v["views"], " Likes:", v["likes"])
+        print("Score :", round(score, 6))
+        print("-" * 40)
+
+# ------------- MAIN -------------
+
+if __name__ == "__main__":
+    print("Users:", ", ".join(users.keys()))
+    name = input("Enter user: ").strip().lower()
+    recs = recommend_for_user(name)
+    if recs:
+        show_feed(name, recs)
+    else:
+        print("No recommendations.")
+>>>>>>> feature/oliver
