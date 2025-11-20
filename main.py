@@ -64,3 +64,27 @@ users = {
     },
 }
 
+# ------------- BUILD TOPIC PREFERENCES -------------
+
+def build_topic_prefs(user_name):
+    """
+    Turn the list of liked areas into a preference score per topic.
+    For now, every liked topic is treated equally.
+    """
+    if user_name not in users:
+        return {}
+    liked_topics = users[user_name]["likes"]
+
+    # Count how often each topic appears (in case of duplicates)
+    counts = {}
+    for topic in liked_topics:
+        counts[topic] = counts.get(topic, 0) + 1
+
+    if not counts:
+        return {}
+
+    # Normalize so biggest count = 1.0
+    max_count = max(counts.values())
+    prefs = {topic: count / max_count for topic, count in counts.items()}
+    return prefs
+
