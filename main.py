@@ -64,3 +64,36 @@ users = {
     },
 }
 
+# ------------- FINAL RECOMMENDATION SCORE -------------
+
+def recommendation_score(video, prefs):
+    """
+    Final score = 70% topic match + 30% video quality.
+    """
+    t = topic_match(video, prefs)
+    q = video_quality(video)
+    return 0.7 * t + 0.3 * q
+
+# ------------- RECOMMENDATION FUNCTION -------------
+
+def recommend_for_user(user_name, limit=5):
+    """
+    For a given user:
+      - build their topic preferences
+      - score ALL videos
+      - sort them best to worst
+    """
+    if user_name not in users:
+        print("User not found.")
+        return []
+
+    prefs = build_topic_prefs(user_name)
+    scored = []
+
+    for vid_id, video in videos.items():
+        score = recommendation_score(video, prefs)
+        scored.append((score, vid_id))
+
+    scored.sort(reverse=True)   # highest score first
+    return scored[:limit]
+
